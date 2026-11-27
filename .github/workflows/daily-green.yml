@@ -1,0 +1,31 @@
+
+name: Daily GitHub Green
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update daily activity
+        run: |
+          date -u +"%Y-%m-%d" >> daily-activity.txt
+
+      - name: Commit changes
+        run: |
+          git config user.name "Abhik Soni"
+          git config user.email "YOUR_NOREPLY_EMAIL"
+          git add daily-activity.txt
+          git commit -m "Daily activity update"
+          git push
